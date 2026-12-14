@@ -1,0 +1,50 @@
+{
+	"items": [
+		{
+			"name": "Reading HUD",
+			"priority": 0,
+			"items": [
+				{
+					"name": "Start Reading HUD",
+					"action": "/bin/sh",
+					"params": "/mnt/us/extensions/reading-hud/bin/hud-ctl.sh start",
+					"exitmenu": true,
+					"refresh": false,
+					"status": true
+				},
+				{
+					"name": "Stop Reading HUD",
+					"action": "/bin/sh",
+					"params": "/mnt/us/extensions/reading-hud/bin/hud-ctl.sh stop",
+					"exitmenu": true,
+					"refresh": false,
+					"status": true
+				},
+				{
+					"name": "Check HUD Status",
+					"action": "/bin/sh",
+					"params": "/mnt/us/extensions/reading-hud/bin/hud-ctl.sh status",
+					"exitmenu": true,
+					"refresh": false,
+					"status": true
+				},
+				{
+					"name": "Install AutoStart (Upstart)",
+					"action": "/bin/sh",
+					"params": "/mnt/us/extensions/reading-hud/bin/hud-ctl.sh install-autostart",
+					"exitmenu": true,
+					"refresh": false,
+					"status": true
+				},
+				{
+					"name": "Remove AutoStart (Upstart)",
+					"action": "/bin/sh",
+					"params": "/mnt/us/extensions/reading-hud/bin/hud-ctl.sh uninstall-autostart",
+					"exitmenu": true,
+					"refresh": false,
+					"status": true
+				}
+			]
+		}
+	]
+}
