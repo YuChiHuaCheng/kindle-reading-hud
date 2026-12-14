@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/cover-hero.jpg" alt="Kindle Reading HUD Cover" width="100%" />
+  <img src="assets/cover-hero-v2.jpg" alt="Kindle Reading HUD Cover" width="100%" />
 </p>
 
 <h1 align="center">Kindle Reading HUD</h1>
