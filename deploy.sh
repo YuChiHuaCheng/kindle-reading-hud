@@ -1,5 +1,5 @@
 #!/bin/sh
-# Deploy Kindle Reading HUD v1.2.1 to mounted Kindle volume (/Volumes/Kindle)
+# Deploy Kindle Reading HUD v1.3.0 to mounted Kindle volume (/Volumes/Kindle)
 # Preserves existing user config.conf and daily.tsv on upgrade.
 
 set -eu
@@ -25,13 +25,14 @@ rm -f "$KINDLE_VOL/documents/poc-1-probe.sh" \
       "$KINDLE_VOL/documents/poc-3-stop-hud.sh" \
       "$KINDLE_VOL/documents/poc-4-draw-once.sh"
 
-echo "==> Installing Reading HUD v1.2.1 to $KINDLE_VOL..."
-mkdir -p "$KINDLE_VOL/extensions/reading-hud/bin" "$KINDLE_VOL/reading-hud"
+echo "==> Installing Reading HUD v1.3.0 to $KINDLE_VOL..."
+mkdir -p "$KINDLE_VOL/extensions/reading-hud/bin" "$KINDLE_VOL/reading-hud" "$KINDLE_VOL/documents"
 cp "$SRC_DIR/extensions/reading-hud/config.xml" "$KINDLE_VOL/extensions/reading-hud/"
 cp "$SRC_DIR/extensions/reading-hud/menu.json" "$KINDLE_VOL/extensions/reading-hud/"
 cp "$SRC_DIR/extensions/reading-hud/bin/"*.sh "$KINDLE_VOL/extensions/reading-hud/bin/"
 cp "$SRC_DIR/documents/reading-hud-start.sh" "$KINDLE_VOL/documents/"
 cp "$SRC_DIR/documents/reading-hud-stop.sh" "$KINDLE_VOL/documents/"
+rm -f "$KINDLE_VOL/documents/reading-hud-mode.sh" "$KINDLE_VOL/reading-hud/display_mode"
 if [ "${INSTALL_AUTOSTART_ENTRY:-0}" = "1" ]; then
     cp "$SRC_DIR/documents/reading-hud-install-autostart.sh" "$KINDLE_VOL/documents/"
 fi
