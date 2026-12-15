@@ -1,5 +1,5 @@
 #!/bin/sh
-# Kindle Reading HUD v1.1.0 - Shared library (POSIX sh for Kindle busybox)
+# Kindle Reading HUD v1.2.1 - Shared library (POSIX sh for Kindle busybox)
 
 PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:$PATH"
 export PATH
@@ -23,7 +23,8 @@ FONT_PATH="/usr/java/lib/fonts/STHeitiBold.ttf"
 FONT_PX=23
 BOT_H=36
 BOT_BOTTOM_MARGIN=10
-SIDE_MARGIN=260
+SIDE_MARGIN=120
+HUD_PADDING="VERTICAL"
 WAVEFORM="GL16"
 PAGE_TURN_DELAY_US=260000
 UPSTREAM_TSV="/mnt/us/reading-time/reading-time.tsv"
@@ -71,6 +72,13 @@ init_screen_metrics() {
     fi
     BOT_Y=$((SCREEN_H - BOT_H - BOT_BOTTOM_MARGIN))
     [ "$BOT_Y" -lt 0 ] && BOT_Y=0
+
+    # Clamp SIDE_MARGIN so narrow screens (600px / 758px) keep >= 360px single-line width
+    EFFECTIVE_SIDE_MARGIN="$SIDE_MARGIN"
+    case "$EFFECTIVE_SIDE_MARGIN" in ''|*[!0-9]*) EFFECTIVE_SIDE_MARGIN=120 ;; esac
+    MAX_SAFE_MARGIN=$(((SCREEN_W - 360) / 2))
+    [ "$MAX_SAFE_MARGIN" -lt 20 ] && MAX_SAFE_MARGIN=20
+    [ "$EFFECTIVE_SIDE_MARGIN" -gt "$MAX_SAFE_MARGIN" ] && EFFECTIVE_SIDE_MARGIN="$MAX_SAFE_MARGIN"
 }
 
 resolve_cjk_font() {
@@ -217,6 +225,26 @@ format_hm() {
     fi
 }
 
+# Estimate rendered pixel width of "今日 ${T_STR} · 本次 ${S_STR}" in pure POSIX awk
+# Fixed CJK + dot + spaces ("今日  · 本次 ") ~= 5.55 * FONT_PX
+# ASCII part (T_STR + S_STR): '1' ~= 0.58 * FONT_PX, space ~= 0.32 * FONT_PX, other ~= 0.72 * FONT_PX
+estimate_hud_width() {
+    ASCII_PART="$1"
+    PX="$FONT_PX"
+    case "$PX" in ''|*[!0-9]*) PX=23 ;; esac
+    awk -v s="$ASCII_PART" -v px="$PX" 'BEGIN {
+        w = 5.55 * px
+        n = length(s)
+        for (i = 1; i <= n; i++) {
+            c = substr(s, i, 1)
+            if (c == " ") w += 0.32 * px
+            else if (c == "1") w += 0.58 * px
+            else w += 0.72 * px
+        }
+        printf "%d\n", int(w + 0.5)
+    }'
+}
+
 build_hud_strings() {
     T_SEC="$1"
     S_SEC="$2"
@@ -231,6 +259,8 @@ build_hud_strings() {
     S_STR="$(format_hm "$S_MIN")"
     HUD_TEXT_ZH="今日 ${T_STR} · 本次 ${S_STR}"
     HUD_TEXT_EN="Today ${T_STR} | Sess ${S_STR}"
+    HUD_EST_W="$(estimate_hud_width "${T_STR}${S_STR}")"
+    case "$HUD_EST_W" in ''|*[!0-9]*) HUD_EST_W=0 ;; esac
 }
 
 write_runtime_env() {
@@ -239,15 +269,38 @@ write_runtime_env() {
         mv "$RUNTIME_ENV.tmp" "$RUNTIME_ENV" 2>/dev/null || true
 }
 
+# Localized clear of the previous HUD's own centered bounding box (used only when text shrinks in-place)
+clear_footer_hud_rect() {
+    PREV_W="$1"
+    [ -x "$FBINK" ] || return 0
+    case "$PREV_W" in ''|*[!0-9]*) return 0 ;; esac
+    [ "$PREV_W" -gt 0 ] || return 0
+
+    CLR_W=$((PREV_W + 20))
+    MAX_W=$((SCREEN_W - 2 * EFFECTIVE_SIDE_MARGIN))
+    [ "$MAX_W" -gt 0 ] && [ "$CLR_W" -gt "$MAX_W" ] && CLR_W="$MAX_W"
+    CLR_L=$(((SCREEN_W - CLR_W) / 2))
+    [ "$CLR_L" -lt 0 ] && CLR_L=0
+
+    "$FBINK" -q -B WHITE -W "$WAVEFORM" \
+        -k "top=${BOT_Y},left=${CLR_L},width=${CLR_W},height=${BOT_H}" >/dev/null 2>&1 || true
+}
+
 draw_footer_hud() {
     TEXT_ZH="$1"
     TEXT_EN="$2"
 
     [ -x "$FBINK" ] || return 1
 
+    PAD_MODE="${HUD_PADDING:-VERTICAL}"
+    case "$PAD_MODE" in
+        VERTICAL|VERT|BOTH|FULL|HORIZONTAL|HORI|NONE|NO) ;;
+        *) PAD_MODE="VERTICAL" ;;
+    esac
+
     if [ -n "$CJK_FONT" ] && [ -f "$CJK_FONT" ]; then
         ERR="$("$FBINK" -q -m -C BLACK -B WHITE -W "$WAVEFORM" \
-            -t "regular=${CJK_FONT},px=${FONT_PX},top=${BOT_Y},bottom=${BOT_BOTTOM_MARGIN},left=${SIDE_MARGIN},right=${SIDE_MARGIN},padding=BOTH" \
+            -t "regular=${CJK_FONT},px=${FONT_PX},top=${BOT_Y},bottom=${BOT_BOTTOM_MARGIN},left=${EFFECTIVE_SIDE_MARGIN},right=${EFFECTIVE_SIDE_MARGIN},padding=${PAD_MODE}" \
             "$TEXT_ZH" 2>&1)"
         RC=$?
         [ "$RC" -ne 0 ] && log_msg "fbink err rc=$RC ($ERR)"

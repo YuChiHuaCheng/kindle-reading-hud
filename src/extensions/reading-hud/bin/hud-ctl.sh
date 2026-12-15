@@ -1,5 +1,5 @@
 #!/bin/sh
-# Kindle Reading HUD v1.1.0 - Controller (start / stop / toggle / status / install-autostart / uninstall-autostart)
+# Kindle Reading HUD v1.2.1 - Controller (start / stop / toggle / status / install-autostart / uninstall-autostart)
 
 . /mnt/us/extensions/reading-hud/bin/hud-lib.sh
 

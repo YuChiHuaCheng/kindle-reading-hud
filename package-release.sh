@@ -4,7 +4,7 @@
 set -eu
 
 SCRIPT_DIR="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
-VERSION="${1:-v1.2.0}"
+VERSION="${1:-v1.2.1}"
 DIST_DIR="$SCRIPT_DIR/dist"
 STAGE="$DIST_DIR/kindle-reading-hud-$VERSION"
 ZIP_PATH="$DIST_DIR/kindle-reading-hud-$VERSION.zip"

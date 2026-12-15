@@ -23,7 +23,7 @@
   <img src="assets/kindle-preview.jpg" alt="Kindle Reading HUD Preview" width="460" />
 </p>
 
-- **显示位置**：精准落在原生阅读页最底部页脚行正中（与左下角阅读进度、右下角 `38%` 齐平），**完全不遮挡正文**。
+- **显示位置**：精准落在原生阅读页最底部页脚行正中（与左下角阅读进度、右下角 `38%` 齐平），**白底按当前实际字宽动态占用**（`padding=VERTICAL`），不遮挡正文，也不遮挡 KPW5/KPW6 等机型左下角较长的「整书剩余时间」。
 - **渲染质量**：采用 `FBInk` 的 **`GL16` 16 级灰度无全屏黑闪波形** + Kindle 系统自带华文黑体，边缘锐利、无残影叠字。
 - **自动避让**：基于 X11 顶层 `MapState=IsViewable` 窗口 Z-order 精准判定，点开顶部菜单、Aa 字体设置、查词弹窗、退回书库或锁屏时**立即停止绘制，零界面穿透**。
 
@@ -62,7 +62,7 @@
 |---|---|---|---|---|
 | **Kindle Paperwhite 4（10 代）** | `5.18.1` | `kindlehf` (`armv7l`) | `Monolithic jb.sh` + `sh_integration` | ✅ 完整实机验收（含开机自启 & 联用模式） |
 
-> 其他机型（如 KPW5/6、Oasis、Scribe）分辨率与页脚像素高度不同，可通过修改 `/mnt/us/reading-hud/config.conf` 中的 `FONT_PX`、`BOT_H`、`BOT_BOTTOM_MARGIN`、`SIDE_MARGIN` 适配。
+> 其他机型（如 KPW5/6、Oasis、Scribe）分辨率与页脚像素高度不同：水平方向已默认采用动态字宽遮挡（`HUD_PADDING="VERTICAL"`，不遮挡左下角剩余时间），如需微调字号或垂直高度，可修改 `/mnt/us/reading-hud/config.conf` 中的 `FONT_PX`、`BOT_H`、`BOT_BOTTOM_MARGIN`。
 
 ---
 
@@ -70,7 +70,7 @@
 
 ### 方式一：下载 Release 压缩包手动安装（通用）
 
-1. 前往本仓库 **Releases** 页面下载 `kindle-reading-hud-v1.2.0.zip` 并解压。
+1. 前往本仓库 **Releases** 页面下载最新版压缩包（如 `kindle-reading-hud-v1.2.1.zip`）并解压。
 2. 用数据线将 Kindle 连接到电脑，将解压得到的以下内容复制到 Kindle 根目录（即 `/mnt/us/`）：
    - `extensions/reading-hud/` → 复制到 Kindle `extensions/reading-hud/`
    - `reading-hud/config.conf` → 复制到 Kindle `reading-hud/config.conf`（升级时如已有自定义配置可跳过覆盖）
@@ -114,7 +114,12 @@ FONT_PX=23
 # 底部页脚区域（y = 屏幕高度 - BOT_H - BOT_BOTTOM_MARGIN）
 BOT_H=36
 BOT_BOTTOM_MARGIN=10
-SIDE_MARGIN=260
+
+# 白底遮挡策略：VERTICAL（默认，仅按当前文字实际宽度动态铺白底）/ BOTH / NONE
+HUD_PADDING="VERTICAL"
+
+# 左右安全边界（仅作防换行外框，padding=VERTICAL 下不会向外铺白底）
+SIDE_MARGIN=120
 
 # 刷新波形：GL16（16级灰度锐利不闪黑，推荐）/ DU（极速黑白）/ AUTO
 WAVEFORM="GL16"

@@ -1,5 +1,5 @@
 #!/bin/sh
-# Kindle Reading HUD v1.2.0 - Background Daemon
+# Kindle Reading HUD v1.2.1 - Background Daemon
 # Features:
 #   - Read-only integration with /mnt/us/reading-time/reading-time.tsv (live delta + monotonic reconcile)
 #   - Automatic standalone fallback (/mnt/us/reading-hud/daily.tsv) when upstream is absent
@@ -168,6 +168,7 @@ IN_PURE_VIEW=0
 LAST_TICK_TS="$NOW"
 LAST_ENV_KEY=""
 LAST_RENDERED_KEY=""
+LAST_RENDERED_EST_W=0
 LAST_LOG_STATE=""
 
 echo "$NOW" > "$LAST_TOUCH_FILE"
@@ -177,7 +178,7 @@ build_hud_strings "$TODAY_TOTAL" "$SESSION_SEC"
 write_runtime_env
 LAST_ENV_KEY="$HUD_TEXT_ZH"
 
-log_msg "=== Reading HUD v1.2.0 started (pid=$$, screen=${SCREEN_W}x${SCREEN_H}, y=$BOT_Y, px=$FONT_PX, wf=$WAVEFORM, mode=$SOURCE_MODE, base=${BASE_TODAY_SEC}s, touch=${TOUCH_DEV:-NONE}) ==="
+log_msg "=== Reading HUD v1.2.1 started (pid=$$, screen=${SCREEN_W}x${SCREEN_H}, y=$BOT_Y, px=$FONT_PX, pad=${HUD_PADDING:-VERTICAL}, margin=$EFFECTIVE_SIDE_MARGIN, wf=$WAVEFORM, mode=$SOURCE_MODE, base=${BASE_TODAY_SEC}s, touch=${TOUCH_DEV:-NONE}) ==="
 
 while :; do
     NOW="$(date +%s)"
@@ -189,6 +190,7 @@ while :; do
         flush_standalone_if_dirty
         IN_PURE_VIEW=0
         LAST_RENDERED_KEY=""
+        LAST_RENDERED_EST_W=0
         [ "$LEAVE_SINCE" -eq 0 ] && LEAVE_SINCE="$NOW"
         if [ "$LAST_LOG_STATE" != "sleep:$PWR" ]; then
             log_msg "suspend-wait (power=$PWR)"
@@ -271,11 +273,17 @@ while :; do
                 if is_pure_reading_view_fast; then
                     draw_footer_hud "$HUD_TEXT_ZH" "$HUD_TEXT_EN"
                     LAST_RENDERED_KEY="$CUR_KEY"
+                    LAST_RENDERED_EST_W="$HUD_EST_W"
                 fi
             elif [ "$CUR_KEY" != "$LAST_RENDERED_KEY" ]; then
                 if [ "$IDLE_PAUSED" -eq 0 ]; then
+                    if [ "${HUD_PADDING:-VERTICAL}" != "BOTH" ] && [ "${HUD_PADDING:-VERTICAL}" != "FULL" ] \
+                        && [ "$LAST_RENDERED_EST_W" -gt 0 ] && [ "$HUD_EST_W" -lt "$LAST_RENDERED_EST_W" ]; then
+                        clear_footer_hud_rect "$LAST_RENDERED_EST_W"
+                    fi
                     draw_footer_hud "$HUD_TEXT_ZH" "$HUD_TEXT_EN"
                     LAST_RENDERED_KEY="$CUR_KEY"
+                    LAST_RENDERED_EST_W="$HUD_EST_W"
                 fi
             fi
         else
@@ -283,6 +291,7 @@ while :; do
                 stop_touch_watcher
                 IN_PURE_VIEW=0
                 LAST_RENDERED_KEY=""
+                LAST_RENDERED_EST_W=0
             fi
             if [ "$LAST_LOG_STATE" != "$READER_STATE_REASON" ]; then
                 LAST_LOG_STATE="$READER_STATE_REASON"
@@ -298,6 +307,7 @@ while :; do
             stop_touch_watcher
             IN_PURE_VIEW=0
             LAST_RENDERED_KEY=""
+            LAST_RENDERED_EST_W=0
         fi
         if [ "$LEAVE_SINCE" -eq 0 ]; then
             LEAVE_SINCE="$NOW"

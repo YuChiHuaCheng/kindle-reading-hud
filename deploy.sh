@@ -1,5 +1,5 @@
 #!/bin/sh
-# Deploy Kindle Reading HUD v1.0.0 to mounted Kindle volume (/Volumes/Kindle)
+# Deploy Kindle Reading HUD v1.2.1 to mounted Kindle volume (/Volumes/Kindle)
 # Preserves existing user config.conf and daily.tsv on upgrade.
 
 set -eu
@@ -25,7 +25,7 @@ rm -f "$KINDLE_VOL/documents/poc-1-probe.sh" \
       "$KINDLE_VOL/documents/poc-3-stop-hud.sh" \
       "$KINDLE_VOL/documents/poc-4-draw-once.sh"
 
-echo "==> Installing Reading HUD v1.2.0 to $KINDLE_VOL..."
+echo "==> Installing Reading HUD v1.2.1 to $KINDLE_VOL..."
 mkdir -p "$KINDLE_VOL/extensions/reading-hud/bin" "$KINDLE_VOL/reading-hud"
 cp "$SRC_DIR/extensions/reading-hud/config.xml" "$KINDLE_VOL/extensions/reading-hud/"
 cp "$SRC_DIR/extensions/reading-hud/menu.json" "$KINDLE_VOL/extensions/reading-hud/"
