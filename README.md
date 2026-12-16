@@ -13,7 +13,7 @@
   <img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-black.svg" />
   <img alt="Kindle Tested" src="https://img.shields.io/badge/Tested-KPW4%20%2F%20FW%205.18.1%20(armhf)-333333.svg" />
   <img alt="Zero Network" src="https://img.shields.io/badge/Offline-100%25%20Local-555555.svg" />
-  <a href="#sponsor"><img alt="Buy Me a Coffee" src="https://img.shields.io/badge/Sponsor-Buy%20Me%20a%20Coffee-666666.svg" /></a>
+  <a href="#sponsor"><img alt="请作者喝杯咖啡" src="https://img.shields.io/badge/%E8%AF%B7%E4%BD%9C%E8%80%85%E5%96%9D%E6%9D%AF%E5%92%96%E5%95%A1-Sponsor-FFDD00?style=flat&logo=buymeacoffee&logoColor=FFDD00&labelColor=222222" /></a>
 </p>
 
 <p align="center">
@@ -221,21 +221,13 @@ kindle-reading-hud/
 
 ## 请作者喝杯咖啡 ☕
 
-本项目完全免费、纯本地开源。如果这个小插件让你的 Kindle 更好用，欢迎点个 **Star** 支持，也可以随缘请我喝杯咖啡～
+本项目完全免费、纯本地开源。如果这个小插件让你的 Kindle 更好用，欢迎点个 **Star** 支持，也可以扫码请我喝杯咖啡～
 
-<details>
-<summary><strong>点击展开微信赞赏码 / 支付宝收款码</strong></summary>
-<br/>
-<table>
-  <tr>
-    <td align="center">
-      <img src="assets/sponsor-wechat.jpg" alt="微信赞赏码" height="260" /><br/>
-      <sub>微信赞赏</sub>
-    </td>
-    <td align="center">
-      <img src="assets/sponsor-alipay.jpg" alt="支付宝收款码" height="260" /><br/>
-      <sub>支付宝</sub>
-    </td>
-  </tr>
-</table>
-</details>
+<p align="center">
+  <img src="assets/sponsor-wechat.jpg" alt="微信赞赏码" height="220" />
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="assets/sponsor-alipay.jpg" alt="支付宝收款码" height="220" />
+</p>
+<p align="center">
+  <sub>微信赞赏（左） · 支付宝（右）</sub>
+</p>

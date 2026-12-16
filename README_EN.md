@@ -13,7 +13,7 @@
   <img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-black.svg" />
   <img alt="Kindle Tested" src="https://img.shields.io/badge/Tested-KPW4%20%2F%20FW%205.18.1%20(armhf)-333333.svg" />
   <img alt="Zero Network" src="https://img.shields.io/badge/Offline-100%25%20Local-555555.svg" />
-  <a href="#sponsor"><img alt="Buy Me a Coffee" src="https://img.shields.io/badge/Sponsor-Buy%20Me%20a%20Coffee-666666.svg" /></a>
+  <a href="#sponsor"><img alt="Buy Me a Coffee" src="https://img.shields.io/badge/Buy%20Me%20a%20Coffee-Sponsor-FFDD00?style=flat&logo=buymeacoffee&logoColor=FFDD00&labelColor=222222" /></a>
 </p>
 
 <p align="center">
@@ -206,19 +206,11 @@ kindle-reading-hud/
 
 This project is free, open-source, and 100% local. If it makes your Kindle reading experience better, a **Star** is always appreciated — and if you'd like to treat me to a cup of coffee, feel free to scan below!
 
-<details>
-<summary><strong>Click to expand WeChat Pay / Alipay QR codes</strong></summary>
-<br/>
-<table>
-  <tr>
-    <td align="center">
-      <img src="assets/sponsor-wechat.jpg" alt="WeChat Reward QR" height="260" /><br/>
-      <sub>WeChat Pay</sub>
-    </td>
-    <td align="center">
-      <img src="assets/sponsor-alipay.jpg" alt="Alipay QR" height="260" /><br/>
-      <sub>Alipay</sub>
-    </td>
-  </tr>
-</table>
-</details>
+<p align="center">
+  <img src="assets/sponsor-wechat.jpg" alt="WeChat Reward QR" height="220" />
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="assets/sponsor-alipay.jpg" alt="Alipay QR" height="220" />
+</p>
+<p align="center">
+  <sub>WeChat Pay (Left) · Alipay (Right)</sub>
+</p>
