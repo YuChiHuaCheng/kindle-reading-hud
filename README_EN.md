@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/cover-hero-v2.jpg" alt="Kindle Reading HUD Cover" width="100%" />
+  <img src="assets/cover-hero-en.jpg" alt="Kindle Reading HUD Cover" width="100%" />
 </p>
 
 <h1 align="center">Kindle Reading HUD</h1>
@@ -25,7 +25,7 @@
 ## Preview
 
 <p align="center">
-  <img src="assets/kindle-preview.jpg" alt="Kindle Reading HUD Preview" width="460" />
+  <img src="assets/kindle-preview-en.jpg" alt="Kindle Reading HUD Preview" width="460" />
 </p>
 
 - **Native-Grade Footer Placement**: Centered in the bottom footer line aligned with the native reading progress on the left and percentage on the right. Background masking dynamically fits the exact text width (`padding=VERTICAL`), never overlapping book body text or wide progress strings on KPW5/KPW6.
