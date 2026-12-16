@@ -13,6 +13,11 @@
   <img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-black.svg" />
   <img alt="Kindle Tested" src="https://img.shields.io/badge/Tested-KPW4%20%2F%20FW%205.18.1%20(armhf)-333333.svg" />
   <img alt="Zero Network" src="https://img.shields.io/badge/Offline-100%25%20Local-555555.svg" />
+  <a href="#sponsor"><img alt="Buy Me a Coffee" src="https://img.shields.io/badge/Sponsor-Buy%20Me%20a%20Coffee-666666.svg" /></a>
+</p>
+
+<p align="center">
+  <strong>简体中文</strong> · <a href="README_EN.md">English</a>
 </p>
 
 ---
@@ -183,7 +188,8 @@ kindle-reading-hud/
 ├── tests/
 │   └── run-tests.sh                       # 本地 POSIX sh 自动化回归测试套件
 ├── LICENSE                                # MIT License
-├── README.md
+├── README.md                              # 中文说明文档
+├── README_EN.md                           # English documentation
 └── src/
     ├── documents/
     │   ├── reading-hud-start.sh           # 书库入口：开启浮层
@@ -208,3 +214,28 @@ kindle-reading-hud/
 - **关于外部依赖与致谢**：
   - 屏幕绘制调用 Kindle 设备端已安装的 [NiLuJe/FBInk](https://github.com/NiLuJe/FBInk)（GPL-3.0）命令行工具，本仓库不打包、不分发 FBInk 二进制。
   - 与 [L-1116/kindle-reading-records-enhanced](https://github.com/L-1116/kindle-reading-records-enhanced) 仅在运行期**单向只读**其本地公开 TSV 数据文件（`/mnt/us/reading-time/reading-time.tsv`），**不包含、不复制、不修改其任何源码或安装包**。
+
+---
+
+<a id="sponsor"></a>
+
+## 请作者喝杯咖啡 ☕
+
+本项目完全免费、纯本地开源。如果这个小插件让你的 Kindle 更好用，欢迎点个 **Star** 支持，也可以随缘请我喝杯咖啡～
+
+<details>
+<summary><strong>点击展开微信赞赏码 / 支付宝收款码</strong></summary>
+<br/>
+<table>
+  <tr>
+    <td align="center">
+      <img src="assets/sponsor-wechat.jpg" alt="微信赞赏码" height="260" /><br/>
+      <sub>微信赞赏</sub>
+    </td>
+    <td align="center">
+      <img src="assets/sponsor-alipay.jpg" alt="支付宝收款码" height="260" /><br/>
+      <sub>支付宝</sub>
+    </td>
+  </tr>
+</table>
+</details>
