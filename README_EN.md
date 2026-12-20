@@ -150,6 +150,17 @@ SESSION_RESET_SEC=600
 
 ---
 
+## FAQ
+
+### Bluetooth page turner (e.g. `kindle-hid-passthrough` + `kindle-button-mapper-rs`) stops responding after installation?
+
+The two plugins do not conflict. This typically happens because mounting the Kindle over USB to copy files temporarily unmounts `/mnt/us` (or installing Upstart AutoStart reloads jobs), which can drop the Bluetooth page turner's background service:
+
+- **Fix**: After installing/updating Reading HUD or enabling AutoStart, **reboot your Kindle once** (you can tap `Reading HUD - Stop` first, then reboot). Both plugins will work together normally afterward.
+- **Tip**: If your Bluetooth page turner does not inject events through the physical touchscreen node, reading for 5+ minutes without touching the screen may trigger idle auto-pause. If you notice the timer pausing, set `IDLE_PAUSE_SEC=0` in `config.conf`.
+
+---
+
 ## Uninstall
 
 1. Tap **`Reading HUD - Stop`** in your library.
